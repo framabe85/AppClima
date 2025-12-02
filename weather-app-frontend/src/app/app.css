@@ -1,0 +1,23 @@
+/* Estilos generales */
+h1, h2, h3 {
+  color: #333;
+}
+
+/* Estilo para los mensajes de error pequeños */
+.error-msg {
+  color: #dc3545; /* Rojo */
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+}
+
+/* Cuando un input es inválido y el usuario lo ha tocado, pone borde rojo */
+input.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+/* Botón desactivado */
+button:disabled {
+  background-color: #cccccc !important; /* Gris */
+  cursor: not-allowed !important;
+}

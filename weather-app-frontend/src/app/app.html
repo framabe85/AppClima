@@ -1,0 +1,80 @@
+<div style="text-align: center; font-family: sans-serif; margin-top: 50px;">
+  <h1>🌤️ Mi App del Tiempo</h1>
+
+  <!-- --- BLOQUE 1: NO LOGUEADO (LOGIN/REGISTRO) --- -->
+  <div *ngIf="!currentUser">
+    <div style="border: 1px solid #007bff; padding: 20px; margin: 20px auto; max-width: 300px; border-radius: 8px; background-color: #f0f8ff;">
+      <h3>🔑 Iniciar Sesión</h3>
+      <input type="text" [(ngModel)]="loginUsername" placeholder="Usuario" style="margin-bottom: 10px; padding: 8px; width: 90%;">
+      <br>
+      <input type="password" [(ngModel)]="loginPassword" placeholder="Contraseña" style="margin-bottom: 10px; padding: 8px; width: 90%;">
+      <br>
+      <button (click)="login()" style="padding: 8px 15px; background-color: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px;">Entrar</button>
+      <p *ngIf="loginMessage" style="color: red;">{{ loginMessage }}</p>
+    </div>
+
+    <hr style="max-width: 300px; margin: 20px auto;">
+
+    <div style="border: 1px solid #ccc; padding: 20px; margin: 20px auto; max-width: 300px; border-radius: 8px; background-color: #f9f9f9;">
+      <h3>📝 Regístrate</h3>
+      <input type="text" [(ngModel)]="registerUsername" placeholder="Usuario" style="margin-bottom: 10px; padding: 8px; width: 90%;">
+      <br>
+      <input type="password" [(ngModel)]="registerPassword" placeholder="Contraseña" style="margin-bottom: 10px; padding: 8px; width: 90%;">
+      <br>
+      <button (click)="register()" style="padding: 8px 15px; background-color: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px;">Registrarse</button>
+      <p *ngIf="registerMessage" style="color: green;">{{ registerMessage }}</p>
+    </div>
+  </div>
+
+
+  <!-- --- BLOQUE 2: USUARIO LOGUEADO --- -->
+  <div *ngIf="currentUser">
+    <h2 style="color: #28a745;">👋 Hola, {{ currentUser.username }}</h2>
+    <button (click)="logout()" style="background: none; border: 1px solid red; color: red; cursor: pointer; padding: 5px 10px; border-radius: 4px;">Cerrar Sesión</button>
+
+    <!-- === NUEVA SECCIÓN: LISTA DE FAVORITOS === -->
+    <div style="margin: 20px auto; max-width: 600px; background: #fff3cd; padding: 15px; border-radius: 10px;">
+      <h3>⭐ Mis Ciudades Favoritas</h3>
+      <div *ngIf="favorites.length === 0" style="color: #666;">Aún no tienes favoritos. ¡Busca una ciudad y guárdala!</div>
+
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <!-- Bucle para mostrar cada ciudad guardada -->
+        <button *ngFor="let fav of favorites"
+                (click)="searchFavorite(fav.cityName)"
+                style="padding: 10px 20px; background-color: #ffc107; border: none; border-radius: 20px; cursor: pointer; font-weight: bold;">
+          {{ fav.cityName }}
+        </button>
+      </div>
+    </div>
+    <!-- ======================================== -->
+
+    <!-- Buscador -->
+    <div style="margin-bottom: 20px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+      <h3>🌍 Consultar Tiempo</h3>
+      <input type="text" [(ngModel)]="city" placeholder="Escribe una ciudad..." style="padding: 10px; font-size: 16px;">
+      <button (click)="getWeather()" style="padding: 10px 20px; font-size: 16px; cursor: pointer; background-color: #007bff; color: white; border: none; margin-left: 10px;">Consultar</button>
+    </div>
+
+    <!-- Tarjeta del Tiempo -->
+    <div *ngIf="weatherData" style="border: 1px solid #ddd; padding: 20px; display: inline-block; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); position: relative;">
+
+      <!-- NUEVO BOTÓN: GUARDAR FAVORITO -->
+      <button (click)="addFavorite()" style="position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 24px; cursor: pointer; padding: 0;" title="Guardar en favoritos">
+        ⭐
+      </button>
+      <!-- ============================== -->
+
+      <h2>{{ weatherData.location?.name }}, {{ weatherData.location?.country }}</h2>
+      <div style="display: flex; align-items: center; justify-content: center;">
+        <img [src]="weatherData.current?.condition?.icon" alt="Icono" style="width: 64px; height: 64px;">
+        <span style="font-size: 48px; font-weight: bold;">{{ weatherData.current?.temp_c }}°C</span>
+      </div>
+      <p style="font-size: 18px; color: #555;">{{ weatherData.current?.condition?.text }}</p>
+      <div style="margin-top: 15px; display: flex; gap: 20px; justify-content: center; color: #666;">
+        <span>💧 Humedad: {{ weatherData.current?.humidity }}%</span>
+        <span>💨 Viento: {{ weatherData.current?.wind_kph }} km/h</span>
+      </div>
+    </div>
+  </div>
+
+</div>
